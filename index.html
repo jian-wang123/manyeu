@@ -24,14 +24,10 @@ body{
 .slider-wrap{position:relative;width:100%;height:300px;overflow:hidden;}
 .slider{display:flex;width:100%;height:100%;transition:transform .4s ease;}
 .slider-item{width:100%;height:100%;flex-shrink:0;}
-.slider-item img{width:100%;height:100%;object-fit:cover;}
-.slider-placeholder{
-  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,#f6d9c2,#ffe9d6);color:#c99a78;letter-spacing:2px;
-}
+.slider-item img{width:100%;height:100%;object-fit:cover;display:block;}
 .slider-dots{
   position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
-  display:flex;gap:8px;
+display:flex;gap:8px;
 }
 .dot{width:9px;height:9px;border-radius:50%;background:#ffffff80;}
 .dot.active{background:#fff;}
@@ -56,7 +52,7 @@ body{
 
 .cell{
   position:relative;border-radius:16px;padding:9px 4px 8px;text-align:center;
-  background:var(--cream);min-height:64px;display:flex;flex-direction:column;
+background:var(--cream);min-height:64px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;
 }
 .cell .solar{font-size:17px;font-weight:600;line-height:1.15;}
@@ -81,7 +77,6 @@ body{
 /* ===== 文案区域 ===== */
 .text-block{margin:22px 24px 0;text-align:center;color:#6b5140;font-size:14.5px;line-height:2;}
 .text-block p{margin-bottom:10px;}
-
 /* ===== 地图 ===== */
 .map-card{display:flex;align-items:center;gap:14px;margin:22px 24px 0;
   background:var(--cream);border:1px solid var(--line);border-radius:18px;
@@ -95,27 +90,14 @@ body{
 
 .note{margin:24px 24px 0;text-align:center;color:#8a6f5c;font-size:14px;line-height:1.9;}
 
-.signature{
-  margin-top:28px;
-  text-align:center;
-}
-.signature .line{
-  width:80px;
-  height:1px;
-  background-color:var(--gold-light);
-  margin:0 auto 12px;
-}
-.signature .invite-text{
-  font-size:14px;
-  color:var(--sub);
-  margin-bottom:8px;
-}
-.signature .names{
-  font-size:20px;
-  color:var(--gold);
-  font-weight:600;
-  letter-spacing:3px;
-}
+/* ===== 落款 ===== */
+.sign{margin:28px 24px 0;text-align:center;}
+.sign-line{width:48px;height:1px;background:var(--gold-light);margin:0 auto 14px;}
+.sign-tip{font-size:12px;color:var(--sub);letter-spacing:3px;margin-bottom:10px;}
+.sign-names{font-size:20px;font-weight:700;color:var(--gold);letter-spacing:2px;
+  display:flex;justify-content:center;align-items:center;gap:12px;}
+.sign-names .sep{color:var(--gold-light);font-weight:400;}
+.sign-foot{margin-top:9px;font-size:13px;color:#8a6f5c;letter-spacing:5px;}
 
 .foot{margin-top:22px;text-align:center;color:#c9a98f;font-size:12px;letter-spacing:3px;}
 </style>
@@ -123,17 +105,17 @@ body{
 <body>
 <div class="card">
 
-  <!-- 图片路径改为 ./ 相对路径 -->
+  <!-- 图片：baby1.jpg / baby2.jpg / baby3.jpg 与本文件同目录，名字全小写 -->
   <div class="slider-wrap">
     <div class="slider" id="slider">
       <div class="slider-item">
-        < img src="./baby1.jpg" alt="宝宝照片" onerror="this.parentElement.innerHTML='<div class=slider-placeholder>👶 照片位</div>'">
+        < img src="./baby1.jpg" alt="宝宝照片">
       </div>
       <div class="slider-item">
-        < img src="./baby2.jpg" alt="宝宝照片" onerror="this.parentElement.innerHTML='<div class=slider-placeholder>👶 照片位</div>'">
+        < img src="./baby2.jpg" alt="宝宝照片">
       </div>
       <div class="slider-item">
-        < img src="./baby3.jpg" alt="宝宝照片" onerror="this.parentElement.innerHTML='<div class=slider-placeholder>👶 照片位</div>'">
+        < img src="./baby3.jpg" alt="宝宝照片">
       </div>
     </div>
     <div class="slider-dots" id="dots"></div>
@@ -146,10 +128,11 @@ body{
     <div class="boy">孙儿</div>
   </div>
 
+  <!-- 日历：阳历 + 农历，高亮满月宴当天 -->
   <div class="cal-wrap">
     <div class="cal-head">
       <div class="ym">2026年12月<small>阳历 · 公历</small></div>
-      <div class="tag">农历冬月十六</div>
+<div class="tag">农历冬月十六</div>
     </div>
     <div class="grid week">
       <div>日</div><div>一</div><div>二</div><div>三</div>
@@ -158,14 +141,16 @@ body{
     <div class="grid" id="days"></div>
   </div>
 
+  <!-- ===== 爷爷奶奶视角文案 ===== -->
   <div class="text-block">
-    <p>时光轻缓，喜悦满盈。孙儿降临，家中添了无尽欢喜。</p >
-    <p>这份喜悦，藏在他的啼哭与微笑里，温暖着全家。</p >
+    <p>时光轻缓，喜悦满盈。孙儿降临，家中便添了无尽欢喜。</p >
+    <p>这份欢喜，藏在他的啼哭与微笑里，温暖着全家。</p >
     <p>承蒙各位亲友长久以来的关心与挂念，这份喜悦，我们想一一分享给身边最亲近的人。</p >
     <p>值此孙儿弥月之喜，我们备下薄宴，诚邀各位亲朋好友欢聚一堂，共同见证小生命的成长，分享这份幸福与感动。</p >
-    <p>期待与您相聚，闲话家常；愿孙儿在大家的祝福里，健康平安，慢慢长大。</p >
+    <p>期待与您相聚，闲话家常；也愿孙儿在大家的祝福里，健康平安，慢慢长大。</p >
   </div>
 
+  <!-- 地图：高德地图，手机可直接唤起App或网页打开 -->
   <a class="map-card" target="_blank" rel="noopener"
      href=" ">
     <div class="emoji">📍</div>
@@ -178,19 +163,23 @@ body{
 
   <div class="note">
     农历冬月十六 · 阳历 2026年12月24日（星期四）中午12:00<br>
-    薄宴备妥，静候各位亲友携家人欢聚。
+薄宴备妥，静候各位亲友携家人欢聚。
   </div>
 
-  <div class="signature">
-    <div class="line"></div>
-    <div class="invite-text">欣逢孙儿弥月，恭备薄酌</div>
-    <div class="names">谭其成  唐维翠 谭帅 蒋美娟 敬邀</div>
+  <div class="sign">
+    <div class="sign-line"></div>
+    <div class="sign-tip">欣逢孙儿弥月 · 恭备薄酌</div>
+    <div class="sign-names">
+      <span>谭其成</span><span class="sep">·</span><span>唐维翠</span>
+    </div>
+    <div class="sign-foot">敬 邀</div>
   </div>
 
   <div class="foot">THANK YOU · 感谢光临</div>
 </div>
 
 <script>
+/* ===== 图片轮播：自动切换 + 指示点 ===== */
 const slider=document.getElementById('slider');
 const items=slider.querySelectorAll('.slider-item');
 const dotsBox=document.getElementById('dots');
@@ -211,6 +200,7 @@ function go(i){
 }
 setInterval(()=>go((cur+1)%items.length),3000);
 
+/* ===== 日历：2026年12月，day -> 农历；满月宴当天 = 24号 ===== */
 const lunar = {
  1:'十月廿三',2:'十月廿四',3:'十月廿五',4:'十月廿六',5:'十月廿七',6:'十月廿八',
  7:'十月廿九',8:'十月三十',9:'冬月初一',10:'冬月初二',11:'冬月初三',12:'冬月初四',
@@ -220,7 +210,7 @@ const lunar = {
 };
 const mark = {22:'冬至',24:'平安夜'};
 
-const YEAR=2026, MONTH=11, TARGET=24;
+const YEAR=2026, MONTH=11, TARGET=24;   // MONTH 从 0 计：11 = 12月
 const first = new Date(YEAR,MONTH,1).getDay();
 const total = new Date(YEAR,MONTH+1,0).getDate();
 const box=document.getElementById('days');
