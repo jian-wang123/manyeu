@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>谭锐恒 满月邀请函</title>
+<style>
+:root{
+  --gold:#b8734c; --gold-light:#e8b48f; --cream:#fdf6ef;
+  --ink:#43301f; --sub:#9a7a63; --line:#f0ddd0;
+}
+*{margin:0;padding:0;box-sizing:border-box;
+  font-family:"PingFang SC","Microsoft Yahei",sans-serif;}
+body{
+  background:linear-gradient(165deg,#fff5ec 0%,#ffe6d2 100%);
+  padding:26px 16px 44px;color:var(--ink);min-height:100vh;
+}
+.card{
+  max-width:520px;margin:0 auto;background:#fff;border-radius:26px;overflow:hidden;
+  box-shadow:0 14px 40px rgba(150,90,50,.20);
+}
+
+/* ===== 图片轮播 ===== */
+.slider-wrap{position:relative;width:100%;height:300px;overflow:hidden;}
+.slider{display:flex;width:100%;height:100%;transition:transform .4s ease;}
+.slider-item{width:100%;height:100%;flex-shrink:0;}
+.slider-item img{width:100%;height:100%;object-fit:cover;}
+.slider-placeholder{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#f6d9c2,#ffe9d6);color:#c99a78;letter-spacing:2px;
+}
+.slider-dots{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;
+}
+.dot{width:9px;height:9px;border-radius:50%;background:#ffffff80;}
+.dot.active{background:#fff;}
+
+/* ===== 标题 ===== */
+.head{padding:30px 24px 8px;text-align:center;}
+.head .title{font-size:27px;font-weight:700;color:var(--gold);letter-spacing:5px;}
+.head .sub{margin-top:10px;font-size:14px;color:var(--sub);letter-spacing:3px;}
+.name{font-size:36px;font-weight:700;color:#994c2a;margin:14px 0 4px;letter-spacing:4px;}
+.boy{font-size:15px;color:var(--gold);}
+
+/* ===== 日历 ===== */
+.cal-wrap{padding:24px 24px 6px;}
+.cal-head{display:flex;justify-content:space-between;align-items:baseline;
+  margin:0 4px 14px;}
+.cal-head .ym{font-size:19px;font-weight:700;}
+.cal-head .ym small{font-size:12px;color:var(--sub);font-weight:400;margin-left:8px;}
+.cal-head .tag{font-size:12px;color:var(--gold);}
+
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+.week div{text-align:center;font-size:12.5px;color:var(--sub);padding:6px 0;}
+
+.cell{
+  position:relative;border-radius:16px;padding:9px 4px 8px;text-align:center;
+  background:var(--cream);min-height:64px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+.cell .solar{font-size:17px;font-weight:600;line-height:1.15;}
+.cell .lunar{font-size:10.5px;color:var(--sub);margin-top:3px;}
+.cell.off{background:#faf4ee;}
+.cell.off .solar{color:#cdb8a8;}
+.cell.off .lunar{color:#d8c6b8;}
+.cell.weekend .solar{color:#c05a3f;}
+
+.cell.today{
+  background:linear-gradient(150deg,var(--gold),#a8613c);
+  box-shadow:0 8px 18px rgba(184,115,76,.35);
+}
+.cell.today .solar{color:#fff;font-size:19px;}
+.cell.today .lunar{color:#ffe9d8;}
+.cell.today .badge{
+  position:absolute;top:-7px;right:-6px;background:#fff;color:var(--gold);
+  font-size:9.5px;padding:3px 8px;border-radius:20px;box-shadow:0 2px 6px rgba(0,0,0,.15);
+}
+.cell .mark{position:absolute;bottom:4px;font-size:9px;color:#c98a63;}
+
+/* ===== 文案区域（统一风格 · 多段落） ===== */
+.text-block{margin:22px 24px 0;text-align:center;color:#6b5140;font-size:14.5px;line-height:2;}
+.text-block p{margin-bottom:10px;}
+
+/* ===== 地图 ===== */
+.map-card{display:flex;align-items:center;gap:14px;margin:22px 24px 0;
+  background:var(--cream);border:1px solid var(--line);border-radius:18px;
+  padding:18px;text-decoration:none;color:inherit;transition:transform .15s;}
+.map-card:active{transform:scale(.98);}
+.map-card .emoji{font-size:26px;}
+.map-card .label{font-size:12.5px;color:var(--sub);}
+.map-card .value{font-size:16px;font-weight:600;margin-top:3px;}
+.map-card .go{margin-left:auto;flex:none;font-size:12px;color:var(--gold);
+  border:1px solid var(--gold);border-radius:20px;padding:6px 13px;}
+
+.note{margin:24px 24px 0;text-align:center;color:#8a6f5c;font-size:14px;line-height:1.9;}
+.foot{margin-top:22px;text-align:center;color:#c9a98f;font-size:12px;letter-spacing:3px;}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- 图片轮播：照片命名 baby1.jpg / baby2.jpg / baby3.jpg 放同目录；加更多张照结构复制 -->
+  <div class="slider-wrap">
+    <div class="slider" id="slider">
+      <div class="slider-item">
+        <img src="baby1.jpg" alt="宝宝照片" onerror="this.parentElement.innerHTML='<div class=slider-placeholder>👶 照片位</div>'">
+      </div>
+      <div class="slider-item">
+        <img src="baby2.jpg" alt="宝宝照片" onerror="this.parentElement.innerHTML='<div class=slider-placeholder>👶 照片位</div>'">
+      </div>
+      <div class="slider-item">
+        <img src="baby3.jpg" alt="宝宝照片" onerror="this.parentElement.innerHTML='<div class=slider-placeholder>👶 照片位</div>'">
+      </div>
+    </div>
+    <div class="slider-dots" id="dots"></div>
+  </div>
+
+  <div class="head">
+    <div class="title">弥月之喜 · 诚邀光临</div>
+    <div class="sub">吾家麟儿 满月宴</div>
+    <div class="name">谭锐恒</div>
+    <div class="boy">男宝宝</div>
+  </div>
+
+  <!-- 全日历：阳历 + 农历，高亮满月宴当天 -->
+  <div class="cal-wrap">
+    <div class="cal-head">
+      <div class="ym">2026年12月<small>阳历 · 公历</small></div>
+      <div class="tag">农历冬月十六</div>
+    </div>
+    <div class="grid week">
+      <div>日</div><div>一</div><div>二</div><div>三</div>
+      <div>四</div><div>五</div><div>六</div>
+    </div>
+    <div class="grid" id="days"></div>
+  </div>
+
+  <!-- ===== 统一温柔文艺风 · 多段落 ===== -->
+  <div class="text-block">
+    <p>时光轻缓，喜悦满盈。自宝宝降临，家中便多了无数温柔的瞬间。</p>
+    <p>这份初为父母的欢喜，藏在第一次啼哭、第一次微笑、第一次咿呀学语里，也藏在每一个被爱意填满的日夜。</p>
+    <p>回望这短短一个月，像是翻开一本慢慢铺开的小书：每一个第一次，都值得被好好珍藏。</p>
+    <p>初次把小小的他抱在怀里，心跳慢了一拍；听见他无意识的笑，整个屋子都跟着明亮起来。</p>
+    <p>他还不会说话，却用眼神、用小手、用一阵阵小动静，一点点教会我们什么是牵挂，什么是柔软。</p>
+    <p>从手忙脚乱到渐渐从容，从日夜颠倒到温柔相伴，我们在他的成长里，也重新认识了一遍爱与责任。</p>
+    <p>承蒙各位亲友长久以来的关心与挂念，这份喜悦，我们想一一分享给身边最亲近的人。</p>
+    <p>值此弥月之喜，我们备下薄宴，诚邀各位亲朋好友欢聚一堂，共同见证这个小生命的成长，分享这份属于我们的幸福与感动。</p>
+    <p>期待与您相聚，闲话家常，共忆美好；也愿宝宝在大家的祝福里，健康平安，慢慢长大。</p>
+  </div>
+
+  <!-- 地图：高德地图，手机可直接唤起App或网页打开 -->
+  <a class="map-card" target="_blank" rel="noopener"
+     href="https://uri.amap.com/search?keyword=%E9%87%8D%E5%BA%86%E5%B8%82%E6%A2%81%E5%B9%B3%E5%8C%BA%E8%B0%AD%E5%AE%B6%E6%B2%B3%E5%9D%9D&city=%E9%87%8D%E5%BA%86&callnative=1">
+    <div class="emoji">📍</div>
+    <div>
+      <div class="label">宴席地点</div>
+      <div class="value">重庆市梁平区谭家河坝</div>
+    </div>
+    <div class="go">导航前往</div>
+  </a>
+
+  <div class="note">
+    农历冬月十六 · 阳历 2026年12月24日（星期四）中午12:00<br>
+    薄宴备妥，静候各位亲友携家人欢聚。
+  </div>
+
+  <div class="foot">THANK YOU · 感谢光临</div>
+</div>
+
+<script>
+/* ===== 图片轮播：自动切换 + 指示点 ===== */
+const slider=document.getElementById('slider');
+const items=slider.querySelectorAll('.slider-item');
+const dotsBox=document.getElementById('dots');
+let cur=0;
+
+items.forEach((_,i)=>{
+  const d=document.createElement('span');
+  d.className='dot'+(i===0?' active':'');
+  d.addEventListener('click',()=>go(i));
+  dotsBox.appendChild(d);
+});
+const dots=dotsBox.querySelectorAll('.dot');
+
+function go(i){
+  cur=i;
+  slider.style.transform=`translateX(-${cur*100}%)`;
+  dots.forEach((d,k)=>d.classList.toggle('active',k===cur));
+}
+setInterval(()=>go((cur+1)%items.length),3000);
+
+/* ===== 日历：2026年12月，day -> 农历；满月宴当天 = 24号 ===== */
+const lunar = {
+ 1:'十月廿三',2:'十月廿四',3:'十月廿五',4:'十月廿六',5:'十月廿七',6:'十月廿八',
+ 7:'十月廿九',8:'十月三十',9:'冬月初一',10:'冬月初二',11:'冬月初三',12:'冬月初四',
+ 13:'冬月初五',14:'冬月初六',15:'冬月初七',16:'冬月初八',17:'冬月初九',18:'冬月初十',
+ 19:'冬月十一',20:'冬月十二',21:'冬月十三',22:'冬月十四',23:'冬月十五',24:'冬月十六',
+ 25:'冬月十七',26:'冬月十八',27:'冬月十九',28:'冬月二十',29:'冬月廿一',30:'冬月廿二',31:'冬月廿三'
+};
+const mark = {22:'冬至',24:'平安夜'};
+
+const YEAR=2026, MONTH=11, TARGET=24;   // MONTH 从 0 计：11 = 12月
+const first = new Date(YEAR,MONTH,1).getDay();
+const total = new Date(YEAR,MONTH+1,0).getDate();
+const box=document.getElementById('days');
+
+for(let i=0;i<first;i++){
+  const d=document.createElement('div');d.className='cell off';box.appendChild(d);
+}
+for(let day=1;day<=total;day++){
+  const d=document.createElement('div');
+  d.className='cell';
+  const wd=new Date(YEAR,MONTH,day).getDay();
+  if(wd===0||wd===6) d.classList.add('weekend');
+  if(day===TARGET) d.classList.add('today');
+  d.innerHTML =
+    (day===TARGET?'<div class="badge">满月宴</div>':'') +
+    `<div class="solar">${day}</div><div class="lunar">${lunar[day]}</div>` +
+    (mark[day]?`<div class="mark">${mark[day]}</div>`:'');
+  box.appendChild(d);
+}
+</script>
+</body>
+</html>
