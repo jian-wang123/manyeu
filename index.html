@@ -78,7 +78,7 @@ body{
 }
 .cell .mark{position:absolute;bottom:4px;font-size:9px;color:#c98a63;}
 
-/* ===== 文案区域（统一风格 · 多段落） ===== */
+/* ===== 文案区域 ===== */
 .text-block{margin:22px 24px 0;text-align:center;color:#6b5140;font-size:14.5px;line-height:2;}
 .text-block p{margin-bottom:10px;}
 
@@ -123,17 +123,17 @@ body{
 <body>
 <div class="card">
 
-  <!-- 图片轮播：照片命名 baby1.jpg / baby2.jpg / baby3.jpg 放同目录；加更多张照结构复制 -->
+  <!-- 图片路径改为 ./ 相对路径 -->
   <div class="slider-wrap">
     <div class="slider" id="slider">
       <div class="slider-item">
-        < img src="baby1.jpg" alt="宝宝照片" onerror="this.parentElement.innerHTML='<div class=slider-placeholder>👶 照片位</div>'">
+        < img src="./baby1.jpg" alt="宝宝照片" onerror="this.parentElement.innerHTML='<div class=slider-placeholder>👶 照片位</div>'">
       </div>
       <div class="slider-item">
-        < img src="baby2.jpg" alt="宝宝照片" onerror="this.parentElement.innerHTML='<div class=slider-placeholder>👶 照片位</div>'">
+        < img src="./baby2.jpg" alt="宝宝照片" onerror="this.parentElement.innerHTML='<div class=slider-placeholder>👶 照片位</div>'">
       </div>
       <div class="slider-item">
-        < img src="baby3.jpg" alt="宝宝照片" onerror="this.parentElement.innerHTML='<div class=slider-placeholder>👶 照片位</div>'">
+        < img src="./baby3.jpg" alt="宝宝照片" onerror="this.parentElement.innerHTML='<div class=slider-placeholder>👶 照片位</div>'">
       </div>
     </div>
     <div class="slider-dots" id="dots"></div>
@@ -141,12 +141,11 @@ body{
 
   <div class="head">
     <div class="title">弥月之喜 · 诚邀光临</div>
-    <div class="sub">吾家麟儿 满月宴</div>
+    <div class="sub">吾家孙儿 满月宴</div>
     <div class="name">谭锐恒</div>
-    <div class="boy">男宝宝</div>
+    <div class="boy">孙儿</div>
   </div>
 
-  <!-- 全日历：阳历 + 农历，高亮满月宴当天 -->
   <div class="cal-wrap">
     <div class="cal-head">
       <div class="ym">2026年12月<small>阳历 · 公历</small></div>
@@ -159,20 +158,14 @@ body{
     <div class="grid" id="days"></div>
   </div>
 
-  <!-- ===== 统一温柔文艺风 · 多段落 ===== -->
   <div class="text-block">
-    <p>时光轻缓，喜悦满盈。自宝宝降临，家中便多了无数温柔的瞬间。</p >
-    <p>这份初为父母的欢喜，藏在第一次啼哭、第一次微笑、第一次咿呀学语里，也藏在每一个被爱意填满的日夜。</p >
-    <p>回望这短短一个月，像是翻开一本慢慢铺开的小书：每一个第一次，都值得被好好珍藏。</p >
-    <p>初次把小小的他抱在怀里，心跳慢了一拍；听见他无意识的笑，整个屋子都跟着明亮起来。</p >
-    <p>他还不会说话，却用眼神、用小手、用一阵阵小动静，一点点教会我们什么是牵挂，什么是柔软。</p >
-    <p>从手忙脚乱到渐渐从容，从日夜颠倒到温柔相伴，我们在他的成长里，也重新认识了一遍爱与责任。</p >
+    <p>时光轻缓，喜悦满盈。孙儿降临，家中添了无尽欢喜。</p >
+    <p>这份喜悦，藏在他的啼哭与微笑里，温暖着全家。</p >
     <p>承蒙各位亲友长久以来的关心与挂念，这份喜悦，我们想一一分享给身边最亲近的人。</p >
-    <p>值此弥月之喜，我们备下薄宴，诚邀各位亲朋好友欢聚一堂，共同见证这个小生命的成长，分享这份属于我们的幸福与感动。</p >
-    <p>期待与您相聚，闲话家常，共忆美好；也愿宝宝在大家的祝福里，健康平安，慢慢长大。</p >
+    <p>值此孙儿弥月之喜，我们备下薄宴，诚邀各位亲朋好友欢聚一堂，共同见证小生命的成长，分享这份幸福与感动。</p >
+    <p>期待与您相聚，闲话家常；愿孙儿在大家的祝福里，健康平安，慢慢长大。</p >
   </div>
 
-  <!-- 地图：高德地图，手机可直接唤起App或网页打开 -->
   <a class="map-card" target="_blank" rel="noopener"
      href=" ">
     <div class="emoji">📍</div>
@@ -186,17 +179,18 @@ body{
   <div class="note">
     农历冬月十六 · 阳历 2026年12月24日（星期四）中午12:00<br>
     薄宴备妥，静候各位亲友携家人欢聚。
-  
+  </div>
+
   <div class="signature">
     <div class="line"></div>
     <div class="invite-text">欣逢孙儿弥月，恭备薄酌</div>
     <div class="names">谭其成 · 唐维翠 敬邀</div>
   </div>
+
   <div class="foot">THANK YOU · 感谢光临</div>
 </div>
 
 <script>
-/* ===== 图片轮播：自动切换 + 指示点 ===== */
 const slider=document.getElementById('slider');
 const items=slider.querySelectorAll('.slider-item');
 const dotsBox=document.getElementById('dots');
@@ -217,7 +211,6 @@ function go(i){
 }
 setInterval(()=>go((cur+1)%items.length),3000);
 
-/* ===== 日历：2026年12月，day -> 农历；满月宴当天 = 24号 ===== */
 const lunar = {
  1:'十月廿三',2:'十月廿四',3:'十月廿五',4:'十月廿六',5:'十月廿七',6:'十月廿八',
  7:'十月廿九',8:'十月三十',9:'冬月初一',10:'冬月初二',11:'冬月初三',12:'冬月初四',
@@ -227,7 +220,7 @@ const lunar = {
 };
 const mark = {22:'冬至',24:'平安夜'};
 
-const YEAR=2026, MONTH=11, TARGET=24;   // MONTH 从 0 计：11 = 12月
+const YEAR=2026, MONTH=11, TARGET=24;
 const first = new Date(YEAR,MONTH,1).getDay();
 const total = new Date(YEAR,MONTH+1,0).getDate();
 const box=document.getElementById('days');
