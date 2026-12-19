@@ -15,11 +15,44 @@ body{
   background:linear-gradient(165deg,#fff5ec 0%,#ffe6d2 100%);
   padding:26px 16px 44px;color:var(--ink);min-height:100vh;
 }
+
+.page-wrap{
+  max-width:520px;margin:0 auto;position:relative;
+}
+
 .card{
-  max-width:520px;margin:0 auto;background:#fff;border-radius:26px;overflow:hidden;
+  background:#fff;border-radius:26px;overflow:hidden;
   box-shadow:0 14px 40px rgba(150,90,50,.20);
 }
 
+/* 侧边悬浮音乐按钮 */
+.music-btn{
+  position:sticky;
+  top:42vh;
+  float:right;
+  margin-right:-18px;
+  margin-top:-260px;
+  z-index:50;
+  width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.75);
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  box-shadow:0 6px 18px rgba(150,90,50,.25);
+  color:var(--gold);
+  user-select:none;
+  transition:background .2s, color .2s;
+}
+.music-btn svg{width:22px;height:22px;display:block;}
+
+.music-btn.playing{
+  background:var(--gold);
+  color:#fff;
+  border-color:var(--gold);
+}
+
+/* 图片轮播 */
 .slider-wrap{position:relative;width:100%;height:300px;overflow:hidden;background:#fdf6ef;}
 .slider{display:flex;width:100%;height:100%;transition:transform .4s ease;}
 .slider-item{width:100%;height:100%;flex-shrink:0;}
@@ -88,82 +121,177 @@ body{
 
 .sign{margin:28px 24px 0;text-align:center;}
 .sign-line{width:48px;height:1px;background:var(--gold-light);margin:0 auto 14px;}
-.sign-tip{font-size:12px;color:var(--sub);letter-spacing:3px;margin-bottom:10px;}
-.sign-names{font-size:20px;font-weight:700;color:var(--gold);letter-spacing:2px;
-  display:flex;justify-content:center;align-items:center;gap:12px;}
-.sign-names .sep{color:var(--gold-light);font-weight:400;}
-.sign-foot{margin-top:9px;font-size:13px;color:#8a6f5c;letter-spacing:5px;}
+.sign-tip{font-size:12px;color:var(--sub);letter-spacing:3px;margin-bottom:12px;}
+.sign-names{
+  font-size:17px;font-weight:700;color:var(--gold);letter-spacing:1px;
+  display:flex;flex-direction:column;gap:8px;align-items:center;
+}
+.sign-row{display:flex;justify-content:center;align-items:center;gap:10px;}
+.sign-row .role{font-size:12px;font-weight:400;color:var(--sub);letter-spacing:2px;}
+.sign-row .sep{color:var(--gold-light);font-weight:400;}
+.sign-foot{margin-top:12px;font-size:13px;color:#8a6f5c;letter-spacing:5px;}
 
 .foot{margin-top:22px;text-align:center;color:#c9a98f;font-size:12px;letter-spacing:3px;}
 </style>
 </head>
 <body>
-<div class="card">
+<div class="page-wrap">
 
-  <div class="slider-wrap">
-    <div class="slider" id="slider">
-      <div class="slider-item"><img src="baby1.jpg" alt="宝宝照片"></div>
-      <div class="slider-item"><img src="baby2.jpg" alt="宝宝照片"></div>
-      <div class="slider-item"><img src="baby3.jpg" alt="宝宝照片"></div>
+  <!-- 侧边悬浮音乐按钮：始终音符，暂停停在当前角度 -->
+  <div class="music-btn" id="musicBtn" title="播放/暂停音乐" aria-label="播放或暂停背景音乐">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
+    </svg>
+  </div>
+
+  <audio id="bgm" src="manyue.mp3" loop preload="auto"></audio>
+
+  <div class="card">
+
+    <div class="slider-wrap">
+      <div class="slider" id="slider">
+        <div class="slider-item"><img src="./baby1.jpg" alt="宝宝照片"></div>
+        <div class="slider-item"><img src="./baby2.jpg" alt="宝宝照片"></div>
+        <div class="slider-item"><img src="./baby3.jpg" alt="宝宝照片"></div>
+      </div>
+      <div class="slider-dots" id="dots"></div>
     </div>
-    <div class="slider-dots" id="dots"></div>
-  </div>
 
-  <div class="head">
-    <div class="title">弥月之喜 · 诚邀光临</div>
-    <div class="sub">吾家孙儿 满月宴</div>
-    <div class="name">谭锐恒</div>
-    <div class="boy">孙儿</div>
-  </div>
-
-  <div class="cal-wrap">
-    <div class="cal-head">
-      <div class="ym">2026年12月<small>阳历 · 公历</small></div>
-      <div class="tag">农历冬月十六</div>
+    <div class="head">
+      <div class="title">弥月之喜 · 诚邀光临</div>
+      <div class="sub">吾家孙儿 满月宴</div>
+      <div class="name">谭锐恒</div>
+      <div class="boy">孙儿</div>
     </div>
-    <div class="grid week">
-      <div>日</div><div>一</div><div>二</div><div>三</div>
-      <div>四</div><div>五</div><div>六</div>
+
+    <div class="cal-wrap">
+      <div class="cal-head">
+        <div class="ym">2026年12月<small>阳历 · 公历</small></div>
+        <div class="tag">农历冬月十六</div>
+      </div>
+      <div class="grid week">
+        <div>日</div><div>一</div><div>二</div><div>三</div>
+        <div>四</div><div>五</div><div>六</div>
+      </div>
+      <div class="grid" id="days"></div>
     </div>
-    <div class="grid" id="days"></div>
-  </div>
 
-  <div class="text-block">
-    <p>时光轻缓，喜悦满盈。孙儿降临，家中便添了无尽欢喜。</p >
-    <p>这份欢喜，藏在他的啼哭与微笑里，温暖着全家。</p >
-    <p>承蒙各位亲友长久以来的关心与挂念，这份喜悦，我们想一一分享给身边最亲近的人。</p >
-    <p>值此孙儿弥月之喜，我们备下薄宴，诚邀各位亲朋好友欢聚一堂，共同见证小生命的成长，分享这份幸福与感动。</p >
-    <p>期待与您相聚，闲话家常；也愿孙儿在大家的祝福里，健康平安，慢慢长大。</p >
-  </div>
-
-  <a class="map-card" target="_blank" rel="noopener"
-     href=" ">
-    <div class="emoji">📍</div>
-    <div>
-      <div class="label">宴席地点</div>
-      <div class="value">重庆市梁平区谭家河坝</div>
+    <div class="text-block">
+      <p>时光轻缓，喜悦满盈。孙儿降临，家中便添了无尽欢喜。</p >
+      <p>这份欢喜，藏在他的啼哭与微笑里，温暖着全家。</p >
+      <p>承蒙各位亲友长久以来的关心与挂念，这份喜悦，我们想一一分享给身边最亲近的人。</p >
+      <p>值此孙儿弥月之喜，我们备下薄宴，诚邀各位亲朋好友欢聚一堂，共同见证小生命的成长，分享这份幸福与感动。</p >
+      <p>期待与您相聚，闲话家常；也愿孙儿在大家的祝福里，健康平安，慢慢长大。</p >
     </div>
-    <div class="go">导航前往</div>
-  </a >
 
-  <div class="note">
-    农历冬月十六 · 阳历 2026年12月24日（星期四）中午12:00<br>
-    薄宴备妥，静候各位亲友携家人欢聚。
-  </div>
+    <a class="map-card" target="_blank" rel="noopener"
+       href=" ">
+      <div class="emoji">📍</div>
+      <div>
+        <div class="label">宴席地点</div>
+        <div class="value">重庆市梁平区谭家河坝</div>
+      </div>
+      <div class="go">导航前往</div>
+    </a >
 
-  <div class="sign">
-    <div class="sign-line"></div>
-    <div class="sign-tip">欣逢孙儿弥月 · 恭备薄酌</div>
-    <div class="sign-names">
-      <span>谭其成</span> <span>唐维翠</span> <span>谭帅</span> <span>蒋美娟</span>
+    <div class="note">
+      农历冬月十六 · 阳历 2026年12月24日（星期四）中午12:00<br>
+      薄宴备妥，静候各位亲友携家人欢聚。
     </div>
-    <div class="sign-foot">敬 邀</div>
-  </div>
 
-  <div class="foot">THANK YOU · 感谢光临</div>
+    <div class="sign">
+      <div class="sign-line"></div>
+      <div class="sign-tip">欣逢爱孙弥月 · 恭备薄酌</div>
+      <div class="sign-names">
+        <div class="sign-row">
+          <span class="role">爷爷奶奶</span>
+          <span>谭其成</span><span class="sep">·</span><span>唐维翠</span>
+        </div>
+        <div class="sign-row">
+          <span class="role">爸爸妈妈</span>
+          <span>谭帅</span><span class="sep">·</span><span>蒋美娟</span>
+        </div>
+      </div>
+      <div class="sign-foot">敬 邀</div>
+    </div>
+
+    <div class="foot">THANK YOU · 感谢光临</div>
+  </div>
 </div>
 
 <script>
+/* ===== 音乐：暂停停在当前角度 ===== */
+const bgm = document.getElementById('bgm');
+const musicBtn = document.getElementById('musicBtn');
+const icon = musicBtn.querySelector('svg');
+let musicWanted = true;
+
+let angle = 0;
+let spinning = false;
+let rafId = null;
+let lastTime = 0;
+const SPEED = 120; // 每秒120度
+
+function renderAngle(){
+  icon.style.transform = `rotate(${angle}deg)`;
+}
+function tick(t){
+  if(!spinning) return;
+  if(!lastTime) lastTime = t;
+  const dt = (t - lastTime) / 1000;
+  lastTime = t;
+  angle = (angle + SPEED * dt) % 360;
+  renderAngle();
+  rafId = requestAnimationFrame(tick);
+}
+function startSpin(){
+  if(spinning) return;
+  spinning = true;
+  lastTime = 0;
+  rafId = requestAnimationFrame(tick);
+}
+function stopSpin(){
+  spinning = false;
+  if(rafId){ cancelAnimationFrame(rafId); rafId = null; }
+  renderAngle();
+}
+function updateMusicUI(){
+  const playing = !bgm.paused;
+  musicBtn.classList.toggle('playing', playing);
+  musicBtn.title = playing ? '点击暂停音乐' : '点击播放音乐';
+  if(playing) startSpin(); else stopSpin();
+}
+function tryPlay(){
+  const p = bgm.play();
+  if (p && p.catch) p.catch(()=>updateMusicUI());
+  else updateMusicUI();
+}
+bgm.addEventListener('play', updateMusicUI);
+bgm.addEventListener('pause', updateMusicUI);
+
+musicBtn.addEventListener('click', (e)=>{
+  e.stopPropagation();
+  if (bgm.paused) {
+    musicWanted = true;
+    bgm.play().catch(()=>{});
+  } else {
+    musicWanted = false;
+    bgm.pause();
+  }
+});
+
+window.addEventListener('load', ()=>{
+  renderAngle();
+  if (musicWanted) tryPlay();
+});
+document.addEventListener('touchstart', ()=>{
+  if (musicWanted && bgm.paused) tryPlay();
+}, {once:true});
+document.addEventListener('click', ()=>{
+  if (musicWanted && bgm.paused) tryPlay();
+}, {once:true});
+
+/* ===== 图片轮播 ===== */
 const slider=document.getElementById('slider');
 const items=slider.querySelectorAll('.slider-item');
 const dotsBox=document.getElementById('dots');
@@ -184,6 +312,7 @@ function go(i){
 }
 setInterval(()=>go((cur+1)%items.length),3000);
 
+/* ===== 日历 ===== */
 const lunar = {
  1:'十月廿三',2:'十月廿四',3:'十月廿五',4:'十月廿六',5:'十月廿七',6:'十月廿八',
  7:'十月廿九',8:'十月三十',9:'冬月初一',10:'冬月初二',11:'冬月初三',12:'冬月初四',
