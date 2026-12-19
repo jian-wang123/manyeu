@@ -21,15 +21,15 @@ body{
 }
 
 /* ===== 图片轮播 ===== */
-.slider-wrap{position:relative;width:100%;height:300px;overflow:hidden;}
+.slider-wrap{position:relative;width:100%;height:300px;overflow:hidden;background:#fdf6ef;}
 .slider{display:flex;width:100%;height:100%;transition:transform .4s ease;}
 .slider-item{width:100%;height:100%;flex-shrink:0;}
 .slider-item img{width:100%;height:100%;object-fit:cover;display:block;}
 .slider-dots{
   position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
-display:flex;gap:8px;
+  display:flex;gap:8px;
 }
-.dot{width:9px;height:9px;border-radius:50%;background:#ffffff80;}
+.dot{width:9px;height:9px;border-radius:50%;background:#ffffff80;cursor:pointer;}
 .dot.active{background:#fff;}
 
 /* ===== 标题 ===== */
@@ -52,7 +52,7 @@ display:flex;gap:8px;
 
 .cell{
   position:relative;border-radius:16px;padding:9px 4px 8px;text-align:center;
-background:var(--cream);min-height:64px;display:flex;flex-direction:column;
+  background:var(--cream);min-height:64px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;
 }
 .cell .solar{font-size:17px;font-weight:600;line-height:1.15;}
@@ -77,6 +77,7 @@ background:var(--cream);min-height:64px;display:flex;flex-direction:column;
 /* ===== 文案区域 ===== */
 .text-block{margin:22px 24px 0;text-align:center;color:#6b5140;font-size:14.5px;line-height:2;}
 .text-block p{margin-bottom:10px;}
+
 /* ===== 地图 ===== */
 .map-card{display:flex;align-items:center;gap:14px;margin:22px 24px 0;
   background:var(--cream);border:1px solid var(--line);border-radius:18px;
@@ -105,17 +106,17 @@ background:var(--cream);min-height:64px;display:flex;flex-direction:column;
 <body>
 <div class="card">
 
-  <!-- 图片：baby1.jpg / baby2.jpg / baby3.jpg 与本文件同目录，名字全小写 -->
+  <!-- 图片直接写文件名，避免 ./ 在 Pages 子路径下解析异常 -->
   <div class="slider-wrap">
     <div class="slider" id="slider">
       <div class="slider-item">
-        < img src="./baby1.jpg" alt="宝宝照片">
+        < img src="baby1.jpg" alt="宝宝照片" onerror="this.style.display='none';this.parentNode.style.background='#fdf6ef';">
       </div>
       <div class="slider-item">
-        < img src="./baby2.jpg" alt="宝宝照片">
+        < img src="baby2.jpg" alt="宝宝照片" onerror="this.style.display='none';this.parentNode.style.background='#fdf6ef';">
       </div>
       <div class="slider-item">
-        < img src="./baby3.jpg" alt="宝宝照片">
+        < img src="baby3.jpg" alt="宝宝照片" onerror="this.style.display='none';this.parentNode.style.background='#fdf6ef';">
       </div>
     </div>
     <div class="slider-dots" id="dots"></div>
@@ -128,11 +129,11 @@ background:var(--cream);min-height:64px;display:flex;flex-direction:column;
     <div class="boy">孙儿</div>
   </div>
 
-  <!-- 日历：阳历 + 农历，高亮满月宴当天 -->
+  <!-- 日历 -->
   <div class="cal-wrap">
     <div class="cal-head">
       <div class="ym">2026年12月<small>阳历 · 公历</small></div>
-<div class="tag">农历冬月十六</div>
+      <div class="tag">农历冬月十六</div>
     </div>
     <div class="grid week">
       <div>日</div><div>一</div><div>二</div><div>三</div>
@@ -141,7 +142,7 @@ background:var(--cream);min-height:64px;display:flex;flex-direction:column;
     <div class="grid" id="days"></div>
   </div>
 
-  <!-- ===== 爷爷奶奶视角文案 ===== -->
+  <!-- 文案 -->
   <div class="text-block">
     <p>时光轻缓，喜悦满盈。孙儿降临，家中便添了无尽欢喜。</p >
     <p>这份欢喜，藏在他的啼哭与微笑里，温暖着全家。</p >
@@ -150,7 +151,7 @@ background:var(--cream);min-height:64px;display:flex;flex-direction:column;
     <p>期待与您相聚，闲话家常；也愿孙儿在大家的祝福里，健康平安，慢慢长大。</p >
   </div>
 
-  <!-- 地图：高德地图，手机可直接唤起App或网页打开 -->
+  <!-- 地图 -->
   <a class="map-card" target="_blank" rel="noopener"
      href=" ">
     <div class="emoji">📍</div>
@@ -163,7 +164,7 @@ background:var(--cream);min-height:64px;display:flex;flex-direction:column;
 
   <div class="note">
     农历冬月十六 · 阳历 2026年12月24日（星期四）中午12:00<br>
-薄宴备妥，静候各位亲友携家人欢聚。
+    薄宴备妥，静候各位亲友携家人欢聚。
   </div>
 
   <div class="sign">
@@ -179,7 +180,7 @@ background:var(--cream);min-height:64px;display:flex;flex-direction:column;
 </div>
 
 <script>
-/* ===== 图片轮播：自动切换 + 指示点 ===== */
+/* ===== 图片轮播 ===== */
 const slider=document.getElementById('slider');
 const items=slider.querySelectorAll('.slider-item');
 const dotsBox=document.getElementById('dots');
@@ -200,7 +201,7 @@ function go(i){
 }
 setInterval(()=>go((cur+1)%items.length),3000);
 
-/* ===== 日历：2026年12月，day -> 农历；满月宴当天 = 24号 ===== */
+/* ===== 日历 ===== */
 const lunar = {
  1:'十月廿三',2:'十月廿四',3:'十月廿五',4:'十月廿六',5:'十月廿七',6:'十月廿八',
  7:'十月廿九',8:'十月三十',9:'冬月初一',10:'冬月初二',11:'冬月初三',12:'冬月初四',
@@ -210,7 +211,7 @@ const lunar = {
 };
 const mark = {22:'冬至',24:'平安夜'};
 
-const YEAR=2026, MONTH=11, TARGET=24;   // MONTH 从 0 计：11 = 12月
+const YEAR=2026, MONTH=11, TARGET=24;
 const first = new Date(YEAR,MONTH,1).getDay();
 const total = new Date(YEAR,MONTH+1,0).getDate();
 const box=document.getElementById('days');
